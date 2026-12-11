@@ -1,25 +1,33 @@
 {
   "name": "62484nodeapi",
   "version": "1.0.0",
-  "description": "",
+  "description": "the node part",
+  "keywords": [],
+  "homepage": "https://github.com/rtcl-dtu/62484nodeapi#readme",
+  "bugs": {
+    "url": "https://github.com/rtcl-dtu/62484nodeapi/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rtcl-dtu/62484nodeapi.git"
+  },
+  "license": "ISC",
+  "author": "rtcl",
+  "type": "module",
   "main": "app.js",
   "scripts": {
-      "test": "echo \"Error: no test specified\" && exit 1",
-              "start": "node app.js"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
   "devEngines": {
     "packageManager": {
-      "name": "pnpm",
-      "version": "12.28.0",
+      "name": "npm",
+      "version": "11.18.0",
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.28.0",
-  "type": "module",
-  "dependencies": {
-    "express": "^5.3.0"
-  }
+  "packageManager": "npm@11.18.0"
 }
