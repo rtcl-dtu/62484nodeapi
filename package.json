@@ -28,6 +28,5 @@
       "version": "11.21.3",
       "onFail": "download"
     }
-  },
-  "packageManager": "npm@11.18.0"
+  }
 }
