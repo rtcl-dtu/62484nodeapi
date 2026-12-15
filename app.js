@@ -2,6 +2,16 @@ import express from 'express';
 import multer from 'multer';
 import { Pool } from 'pg';
 
+function generateName(length) {
+    const charSet = 'abcdefghijklmnopqrstuvwxyzæåøABCDEFGHIJKLMNOPQRSTUVWXYZÆÅØ ';
+    return Array.from({ length }, () => charSet.charAt(Math.random() * charSet.length)).join('');
+}
+
+function generateCPR(length) {
+    const charSet = '0123456789';
+    return Array.from({ length }, () => charSet.charAt(Math.random() * charSet.length)).join('');
+}
+
 
 
 const app = express();
@@ -26,7 +36,7 @@ app.post('/upload', upload.single('file'), async (req, res) => {
         const data = JSON.parse(req.file.buffer.toString('utf8'));
 
         const {info,rawdata} = data;
-	console.log(`metadata: ${info}`);
+	console.log(`metadata: ${JSON.stringify(info}`);
 
 	
         const result = await pool.query(
@@ -34,7 +44,7 @@ app.post('/upload', upload.single('file'), async (req, res) => {
                 (cpr, navn, ekg_raw)
              VALUES ($1, $2, $3)
              RETURNING cpr`,
-            ["131313","fakename", rawdata]
+            [generateCPR(9),generateName(18), rawdata]
         );
 
         res.status(201).json({
