@@ -38,7 +38,7 @@ app.get("/", (req, res) => {
 app.post('/nodeapi/upload', upload.single('file'), async (req, res) => {
     try {
         if (!req.file) {
-            return res.status(400).json({ error: 'No file uploaded' });
+            return res.status(400).json({ error: 'No files uploaded' });
         }
 
 	
