@@ -1,6 +1,8 @@
 import express from 'express';
 import multer from 'multer';
 import { Pool } from 'pg';
+import path from "node:path"; // øverst i filen
+import cors from "cors";
 
 function generateName(length) {
     const charSet = 'abcdefghijklmnopqrstuvwxyzæåøABCDEFGHIJKLMNOPQRSTUVWXYZÆÅØ ';
@@ -22,11 +24,18 @@ const upload = multer({
     limits: { fileSize: 2048 * 1024 }
 });
 
+app.use(cors());
+app.use(express.json());
+
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL
 });
 
-app.post('/upload', upload.single('file'), async (req, res) => {
+app.get("/", (req, res) => {
+  res.sendFile(path.join(import.meta.dirname, "public", "index.html"));
+});
+
+app.post('/nodeapi/upload', upload.single('file'), async (req, res) => {
     try {
         if (!req.file) {
             return res.status(400).json({ error: 'No file uploaded' });
@@ -36,7 +45,7 @@ app.post('/upload', upload.single('file'), async (req, res) => {
         const data = JSON.parse(req.file.buffer.toString('utf8'));
 
         const {info,rawdata} = data;
-	console.log(`metadata: ${JSON.stringify(info}`);
+	console.log(`metadata: ${JSON.stringify(info)}`);
 
 	
         const result = await pool.query(
