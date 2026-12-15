@@ -32,7 +32,9 @@ const pool = new Pool({
 });
 
 app.get("/", (req, res) => {
-  res.sendFile(path.join(import.meta.dirname, "public", "index.html"));
+    console.log(`Example app listening on port ${path.join(import.meta.dirname, "public", "index.html")}`);
+    res.sendFile(path.join(import.meta.dirname, "public", "index.html"));
+    
 });
 
 app.post('/nodeapi/upload', upload.single('file'), async (req, res) => {
