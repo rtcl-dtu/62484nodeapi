@@ -34,9 +34,26 @@ const pool = new Pool({
 
 app.get("/", (req, res) => {
     var runpath = path.join(process.cwd(), "public/index.html")
-    console.log(`from ${runpath}`);
     res.sendFile(runpath);
 });
+
+app.get("/nodeapi/status", (req, res) => {
+    try{
+	const result = await pool.query(
+	`SELECT cpr FROM patients`
+	)
+	res.status(202).json({
+	    cpr:result
+	});
+    }
+    catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Failed to reach database' });
+    }
+    
+});
+
+
 
 app.post('/nodeapi/upload', upload.single('file'), async (req, res) => {
     try {
