@@ -18,6 +18,7 @@ function generateCPR(length) {
 
 const app = express();
 const port = 3000;
+
 //const { Pool } = require('pg');
 const upload = multer({
     storage: multer.memoryStorage(),
@@ -26,7 +27,7 @@ const upload = multer({
 
 app.use(cors());
 app.use(express.json());
-
+app.set("trust proxy", 1);
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL
 });
@@ -78,3 +79,5 @@ app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
     
 });
+
+export default app
