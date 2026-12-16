@@ -37,20 +37,21 @@ app.get("/", (req, res) => {
     res.sendFile(runpath);
 });
 
-app.get("/nodeapi/status", (req, res) => {
+app.get("/nodeapi/status", async (req, res) => {
     try{
 	const result = await pool.query(
 	`SELECT cpr FROM patients`
 	)
+	const resultarray = result.rows.map( x=>x.cpr )
+	console.log(resultarray)
 	res.status(202).json({
-	    cpr:result
+	    cpr:resultarray
 	});
     }
     catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Failed to reach database' });
     }
-    
 });
 
 
